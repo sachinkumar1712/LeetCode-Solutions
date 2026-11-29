@@ -1,16 +1,17 @@
 class Solution {
 public:
-    void bfs(int source,vector<int>&vis,vector<vector<int>>& adj){
+    void bfs(int source,vector<int>&vis,vector<vector<int>>& adj,int end){
         queue<int>q;
         q.push(source);
         vis[source] = true;
         while(q.size()>0){
             int front = q.front();
             q.pop();
-            for(auto node: adj[front]){
-                if(!vis[node]){
-                    q.push(node);
-                    vis[node] = true;
+            for(auto ele: adj[front]){
+                if(!vis[ele]){
+                    q.push(ele);
+                    vis[ele] = true;
+                    if(ele == end ) return;
                 }
             }
         } 
@@ -26,7 +27,7 @@ public:
         }
 
         vector<int>vis(n,false);
-        bfs(source,vis,adj);
+        bfs(source,vis,adj,destination);
         return vis[destination];
     }
 };
