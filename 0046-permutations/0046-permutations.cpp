@@ -1,27 +1,30 @@
 class Solution {
 public:
-    void helper(vector<int>& nums, vector<int>&stored,
-    vector<vector<int>>&ans,vector<bool>&vis){
+    void helper(vector<int>& nums,int idx,
+    vector<vector<int>>&ans){
         int n = nums.size();
-        if(nums.size()==stored.size()){
-              ans.push_back(stored);
-              return;
-        }
-        for(int i=0;i<n;i++){
-            if(vis[i]==false){//call Lagega
+        if(idx==n-1){
+            vector<int>stored;
+            for(int i=0;i<n;i++){
                 stored.push_back(nums[i]);
-                vis[i]=true;
-                helper(nums,stored,ans,vis);
-                vis[i]=false;
-                stored.pop_back();
             }
+            ans.push_back(stored);
+            return;
         }
+        for(int i=idx;i<n;i++){
+            swap(i,idx,nums);
+            helper(nums,idx+1,ans);
+            swap(i,idx,nums);
+        }
+    }
+    void swap(int i,int idx,vector<int>&nums){
+        int temp = nums[i];
+        nums[i] = nums[idx];
+        nums[idx] = temp; 
     }
     vector<vector<int>> permute(vector<int>& nums) {
         vector<vector<int>>ans;
-        vector<int>stored;
-        vector<bool>vis(nums.size(),false);
-        helper(nums,stored,ans,vis);
+        helper(nums,0,ans);
         return ans;
     }
 };
