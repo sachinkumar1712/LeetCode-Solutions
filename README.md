@@ -60,6 +60,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0026-remove-duplicates-from-sorted-array](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0026-remove-duplicates-from-sorted-array) |
 | [0046-permutations](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0046-permutations) |
 | [0048-rotate-image](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0048-rotate-image) |
+| [0051-n-queens](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0051-n-queens) |
 | [0054-spiral-matrix](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0054-spiral-matrix) |
 | [0055-jump-game](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0055-jump-game) |
 | [0064-minimum-path-sum](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0064-minimum-path-sum) |
@@ -690,6 +691,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0046-permutations](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0046-permutations) |
+| [0051-n-queens](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0051-n-queens) |
 | [0494-target-sum](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0494-target-sum) |
 ## Knapsack Problem
 |  |
@@ -709,4 +711,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [1143-longest-common-subsequence](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/1143-longest-common-subsequence) |
+## Algorithm X
+|  |
+| ------- |
+| [0051-n-queens](https://github.com/sachinkumar1712/LeetCode-Solutions/tree/master/0051-n-queens) |
 <!---LeetCode Topics End-->
