@@ -1,28 +1,29 @@
 class Solution {
 public:
-    void bfs(int i,vector<bool>& vis,vector<vector<int>>& adj){
+    void bfs(int i,vector<vector<int>>& adj,vector<bool>&vis){
         int n = adj.size();
-        queue<int>q;
-        q.push(i);
-        vis[i] = true;
-        while(q.size()>0){
-            int front = q.front();
-            q.pop();
+        vis[i]=true;
+        queue<int>pq;
+        pq.push(i);
+        while(pq.size()>0){
+            int front = pq.front();
+            pq.pop();
             for(int j=0;j<n;j++){
                 if(adj[front][j]==1 && vis[j]==false){
-                    q.push(j);
-                    vis[j]=true;
+                    pq.push(j);
+                    vis[j] = true;
                 }
             }
         }
+      
     }
-    int findCircleNum(vector<vector<int>>& isConnected) {
-        int n = isConnected.size();
-        vector<bool>vis(n,false);
+    int findCircleNum(vector<vector<int>>& adj) {
+        int n = adj.size();
         int count = 0;
-        for(int i=0;i<n;i++){
-            if(!vis[i]){
-                bfs(i,vis,isConnected);
+        vector<bool>vis(n,false);
+          for(int i=0;i<n;i++){
+            if(vis[i]==false){
+                bfs(i,adj,vis);
                 count++;
             }
         }
