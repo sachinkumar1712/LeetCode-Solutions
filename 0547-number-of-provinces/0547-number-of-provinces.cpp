@@ -17,13 +17,24 @@ public:
         }
       
     }
+
+    void dfs(int i,vector<vector<int>>& adj,vector<bool>&vis){
+        int n = adj.size();
+        vis[i]=true;
+        for(int j = 0;j<n;j++){
+            if(adj[i][j]==1 && vis[j]==false){
+                dfs(j,adj,vis);
+            }
+        }
+    }
     int findCircleNum(vector<vector<int>>& adj) {
         int n = adj.size();
         int count = 0;
         vector<bool>vis(n,false);
           for(int i=0;i<n;i++){
             if(vis[i]==false){
-                bfs(i,adj,vis);
+                // bfs(i,adj,vis);
+                dfs(i,adj,vis);
                 count++;
             }
         }
