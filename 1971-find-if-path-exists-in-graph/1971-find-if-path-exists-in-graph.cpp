@@ -18,6 +18,15 @@ public:
         }
         
     }
+
+    void dfs(int i, vector<vector<int>>& edges, vector<bool>&vis,int end){
+         vis[i]=true;
+          for(auto key: edges[i]){
+                if(vis[key]==false){
+                    dfs(key,edges,vis,end);
+                }
+            }
+    }
     bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
         vector<vector<int>>adj(n);
         for(int i=0;i<edges.size();i++){
@@ -28,7 +37,8 @@ public:
         }
         vector<bool>vis(n,false);
         vis[source]=true;
-        bfs(source,adj,vis,destination);
+        // bfs(source,adj,vis,destination);
+        dfs(source,adj,vis,destination);
         return vis[destination];
     }
 };
