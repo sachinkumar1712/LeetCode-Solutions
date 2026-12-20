@@ -1,33 +1,34 @@
 class Solution {
 public:
-    void bfs(int source,vector<int>&vis,vector<vector<int>>& adj,int end){
+    void bfs(int i, vector<vector<int>>& edges, vector<bool>&vis,int end){
+        int n = edges.size();
+        vis[i]=true;
         queue<int>q;
-        q.push(source);
-        vis[source] = true;
+        q.push(i);
         while(q.size()>0){
             int front = q.front();
             q.pop();
-            for(auto ele: adj[front]){
-                if(!vis[ele]){
-                    q.push(ele);
-                    vis[ele] = true;
-                    if(ele == end ) return;
+            for(auto key: edges[front]){
+                if(vis[key]==false){
+                    q.push(key);
+                    vis[key]=true;
+                    if(key==end) return;
                 }
             }
-        } 
+        }
+        
     }
     bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
-        if(source==destination) return true;
         vector<vector<int>>adj(n);
-        for(auto ele : edges){
-            int u = ele[0];
-            int v = ele[1];
+        for(int i=0;i<edges.size();i++){
+            int u = edges[i][0];
+            int v = edges[i][1];
             adj[u].push_back(v);
             adj[v].push_back(u);
         }
-
-        vector<int>vis(n,false);
-        bfs(source,vis,adj,destination);
+        vector<bool>vis(n,false);
+        vis[source]=true;
+        bfs(source,adj,vis,destination);
         return vis[destination];
     }
 };
