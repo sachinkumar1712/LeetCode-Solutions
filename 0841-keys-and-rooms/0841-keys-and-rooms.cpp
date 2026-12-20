@@ -16,11 +16,19 @@ public:
             }
         }
     }
+
+    void dfs(int i,vector<vector<int>>& rooms,vector<bool>&vis){
+        vis[i]= true;
+        for(int ele: rooms[i]){
+            if(!vis[ele]) dfs(ele,rooms,vis);
+        }
+    }
     bool canVisitAllRooms(vector<vector<int>>& rooms) {
         int n = rooms.size();
         vector<bool>vis(n,false);
         vis[0]=true;
-        bfs(0,rooms,vis);
+        // bfs(0,rooms,vis);
+        dfs(0,rooms,vis);
         for(auto ele: vis){
             if(ele == false) return false;
         }
